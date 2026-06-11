@@ -1,0 +1,214 @@
+/* ============================================================
+   ArtFlow - Forpack | CHARTS CSS — Dashboard Analítico
+   ============================================================ */
+
+/* ── Layout Analytics ───────────────────────────────────────── */
+.analytics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.analytics-grid-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.analytics-full { grid-column: 1 / -1; }
+
+.chart-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+.chart-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.chart-card-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.chart-card-subtitle {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.chart-container {
+  position: relative;
+  width: 100%;
+}
+
+/* ── Funil de Fases (barra de progresso visual) ─────────────── */
+.funil-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.funil-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.funil-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  width: 130px;
+  flex-shrink: 0;
+}
+.funil-bar-track {
+  flex: 1;
+  height: 10px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.funil-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.8s ease;
+}
+.funil-val {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  width: 24px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* Cores dos funis */
+.funil-triagem   .funil-bar-fill { background: linear-gradient(90deg, var(--accent-primary), var(--accent-cyan)); }
+.funil-clicheria .funil-bar-fill { background: linear-gradient(90deg, var(--accent-cyan), #0e9fb5); }
+.funil-aprovacao .funil-bar-fill { background: linear-gradient(90deg, var(--accent-warning), #d4871a); }
+.funil-cotacao   .funil-bar-fill { background: linear-gradient(90deg, var(--accent-purple), var(--accent-purple-d)); }
+.funil-liberado  .funil-bar-fill { background: linear-gradient(90deg, var(--accent-success), var(--accent-success-d)); }
+
+/* ── Lista de Top Clientes ──────────────────────────────────── */
+.top-list { display: flex; flex-direction: column; gap: 8px; }
+.top-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+}
+.top-rank {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  width: 20px;
+  text-align: center;
+}
+.top-rank.first  { color: #ffd700; }
+.top-rank.second { color: #c0c0c0; }
+.top-rank.third  { color: #cd7f32; }
+.top-name { flex: 1; font-size: 0.82rem; color: var(--text-secondary); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--bg-hover);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+/* ── Métricas de Tempo ──────────────────────────────────────── */
+.tempo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tempo-item {
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  text-align: center;
+}
+.tempo-value { font-size: 1.4rem; font-weight: 800; color: var(--text-primary); letter-spacing: -1px; }
+.tempo-unit  { font-size: 0.7rem; color: var(--text-muted); }
+.tempo-label { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; }
+
+/* ── Semáforo Geral ─────────────────────────────────────────── */
+.semaforo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.semaforo-item {
+  text-align: center;
+  padding: 14px 10px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+.semaforo-count { font-size: 1.8rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 4px; }
+.semaforo-label { font-size: 0.72rem; color: var(--text-muted); }
+.semaforo-item.verde  .semaforo-count { color: var(--accent-success); }
+.semaforo-item.amarelo .semaforo-count { color: var(--accent-warning); }
+.semaforo-item.vermelho .semaforo-count { color: var(--accent-danger); }
+.semaforo-item.verde  { border-color: rgba(34,211,165,0.2); }
+.semaforo-item.amarelo { border-color: rgba(245,166,35,0.2); }
+.semaforo-item.vermelho { border-color: rgba(240,78,55,0.2); }
+
+/* ── Histórico de Custo Mensal ──────────────────────────────── */
+.custo-bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 120px;
+  padding: 0 4px;
+}
+.custo-bar-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  justify-content: flex-end;
+}
+.custo-bar {
+  width: 100%;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: linear-gradient(180deg, var(--accent-primary), var(--accent-cyan));
+  min-height: 4px;
+  transition: height 0.8s ease;
+  cursor: pointer;
+  position: relative;
+}
+.custo-bar:hover { opacity: 0.85; }
+.custo-bar-label {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.custo-bar-val {
+  font-size: 0.65rem;
+  color: var(--accent-primary);
+  font-weight: 700;
+}
+
+/* ── Canvas para Chart.js ───────────────────────────────────── */
+canvas.chart-canvas {
+  max-height: 200px;
+}
+
+/* ── Período selector ───────────────────────────────────────── */
+.period-selector {
+  display: flex;
+  gap: 4px;
+}
+.period-btn {
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.period-btn:hover { color: var(--text-secondary); }
+.period-btn.active { background: rgba(79,142,247,0.15); border-color: rgba(79,142,247,0.3); color: var(--accent-primary); }
+
+@media (max-width: 768px) {
+  .analytics-grid { grid-template-columns: 1fr; }
+  .analytics-grid-3 { grid-template-columns: 1fr; }
+}

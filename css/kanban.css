@@ -1,0 +1,314 @@
+/* ============================================================
+   ArtFlow - Forpack | KANBAN CSS
+   ============================================================ */
+
+/* ── Layout do Pipeline ─────────────────────────────────────── */
+.kanban-wrapper {
+  overflow-x: auto;
+  padding-bottom: 16px;
+}
+
+.kanban-board {
+  display: flex;
+  gap: 14px;
+  min-width: max-content;
+  align-items: flex-start;
+}
+
+/* ── Coluna ─────────────────────────────────────────────────── */
+.kanban-col {
+  width: 270px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kanban-col-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.kanban-col-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.kanban-col-count {
+  min-width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: var(--bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 0 6px;
+}
+
+/* Cor por fase */
+.kanban-col[data-fase="triagem"] .kanban-col-header { border-top: 3px solid var(--accent-primary); }
+.kanban-col[data-fase="clicheria"] .kanban-col-header { border-top: 3px solid var(--accent-cyan); }
+.kanban-col[data-fase="aprovacao"] .kanban-col-header { border-top: 3px solid var(--accent-warning); }
+.kanban-col[data-fase="cotacao"] .kanban-col-header { border-top: 3px solid var(--accent-purple); }
+.kanban-col[data-fase="liberado"] .kanban-col-header { border-top: 3px solid var(--accent-success); }
+
+/* ── Drop Zone ──────────────────────────────────────────────── */
+.kanban-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 80px;
+  border-radius: var(--radius-md);
+  padding: 2px;
+  transition: background var(--transition);
+}
+.kanban-cards.drag-over {
+  background: rgba(79,142,247,0.06);
+  outline: 2px dashed rgba(79,142,247,0.3);
+  outline-offset: -2px;
+}
+
+/* ── Cards do Kanban ────────────────────────────────────────── */
+.kanban-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+.kanban-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+.kanban-card[data-sla="ok"]::before       { background: var(--accent-success); }
+.kanban-card[data-sla="atencao"]::before  { background: var(--accent-warning); }
+.kanban-card[data-sla="critico"]::before  { background: var(--accent-warning); animation: pulse-bar 1.5s infinite; }
+.kanban-card[data-sla="atrasado"]::before { background: var(--accent-danger); animation: pulse-bar 1s infinite; }
+.kanban-card[data-sla="sem-prazo"]::before{ background: var(--border-light); }
+
+@keyframes pulse-bar {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.kanban-card:hover {
+  border-color: var(--border-light);
+  background: var(--bg-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.kanban-card.dragging {
+  opacity: 0.4;
+  transform: rotate(2deg);
+  cursor: grabbing;
+}
+
+.card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.card-job-num {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  font-family: var(--font-mono);
+  letter-spacing: 0.5px;
+}
+.card-sla-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.card-produto {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card-cliente {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.card-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.card-responsible {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.card-responsible-name {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.card-deadline {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.card-deadline.atrasado { color: var(--accent-danger); }
+.card-deadline.critico  { color: var(--accent-warning); }
+
+/* Status de aprovação no card */
+.card-approval-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  margin-top: 8px;
+  width: fit-content;
+}
+.approval-pendente  { background: rgba(245,166,35,0.1); color: var(--accent-warning); }
+.approval-aprovado  { background: rgba(34,211,165,0.1); color: var(--accent-success); }
+.approval-revisao   { background: rgba(240,78,55,0.1);  color: var(--accent-danger); }
+
+/* ── Filtros do Kanban ──────────────────────────────────────── */
+.kanban-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.kanban-search {
+  flex: 1;
+  max-width: 260px;
+  position: relative;
+}
+.kanban-search input {
+  padding-left: 34px;
+}
+.kanban-search .search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+/* ── Fase Label no Modal ────────────────────────────────────── */
+.fase-progress {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+.fase-step {
+  flex: 1;
+  min-width: 80px;
+  text-align: center;
+  padding: 8px 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  position: relative;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: all var(--transition);
+}
+.fase-step.done {
+  background: rgba(34,211,165,0.08);
+  border-color: rgba(34,211,165,0.3);
+  color: var(--accent-success);
+}
+.fase-step.active {
+  background: rgba(79,142,247,0.12);
+  border-color: rgba(79,142,247,0.4);
+  color: var(--accent-primary);
+  font-weight: 700;
+}
+.fase-step-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  margin: 0 auto 4px;
+}
+
+/* ── Botão de Novo Job no Kanban ────────────────────────────── */
+.kanban-add-btn {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.kanban-add-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: rgba(79,142,247,0.04);
+}
+
+/* ── Drag ghost ─────────────────────────────────────────────── */
+.drag-ghost {
+  background: var(--bg-elevated) !important;
+  opacity: 0.8 !important;
+  border: 2px solid var(--accent-primary) !important;
+  box-shadow: var(--shadow-glow) !important;
+}

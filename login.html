@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar | ArtFlow - Forpack</title>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page">
+
+  <div class="auth-container">
+    <div class="auth-logo">
+      <span class="logo-icon">🎨</span>
+      <span class="logo-name">ArtFlow</span>
+      <span class="logo-tagline">Forpack — Gestão de Artes</span>
+    </div>
+
+    <div class="auth-card">
+      <h1 class="auth-title">Fazer Login</h1>
+      <p class="auth-subtitle">Acesse sua conta para operar a produção.</p>
+
+      <div class="auth-error" id="auth-error-msg">
+        <!-- Mensagem de erro será inserida via JS -->
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Endereço de E-mail</label>
+          <input type="email" id="login-email" class="form-control" required placeholder="admin@forpack.com" autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-password">Senha</label>
+          <div class="password-wrapper">
+            <input type="password" id="login-password" class="form-control" required placeholder="••••••••" autocomplete="current-password">
+            <button type="button" class="toggle-password" id="toggle-password-btn" title="Visualizar senha">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-btn" id="login-submit-btn" style="margin-top: 10px;">
+          <span class="btn-text">Entrar no Sistema</span>
+          <span class="btn-loading">Acessando conta...</span>
+        </button>
+      </form>
+
+      <!-- Painel explicativo com usuários de demonstração rápidos -->
+      <div class="auth-demo-hint">
+        <strong>💡 Contas de Demonstração (Clique para preencher):</strong>
+        <div class="demo-users">
+          <span class="auth-demo-user" data-email="admin@forpack.com" data-password="123456">👑 Gerente Geral</span>
+          <span class="auth-demo-user" data-email="carlos@forpack.com" data-password="123456">⚙️ Analista de PCP</span>
+          <span class="auth-demo-user" data-email="maria@forpack.com" data-password="123456">💼 Comercial</span>
+          <span class="auth-demo-user" data-email="ana@forpack.com" data-password="123456">💰 Financeiro</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-footer">
+      <p>&copy; 2026 Forpack Embalagens S/A. Todos os direitos reservados.</p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

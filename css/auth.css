@@ -1,0 +1,280 @@
+/* ============================================================
+   ArtFlow - Forpack | AUTH CSS — Login & Perfil de Usuário
+   ============================================================ */
+
+/* ── Página de Login ────────────────────────────────────────── */
+body.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: var(--bg-base);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background animado */
+body.auth-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 20%, rgba(79,142,247,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(139,92,246,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(34,211,165,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Grid de pontos decorativos */
+body.auth-page::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(79,142,247,0.12) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+}
+
+.auth-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+}
+
+.auth-logo {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.auth-logo .logo-icon {
+  font-size: 2.8rem;
+  display: block;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 20px rgba(79,142,247,0.5));
+  animation: logoFloat 3s ease-in-out infinite;
+}
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.auth-logo .logo-name {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+}
+.auth-logo .logo-tagline {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.auth-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: var(--shadow-lg), 0 0 60px rgba(79,142,247,0.08);
+}
+
+.auth-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.auth-subtitle {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.password-wrapper {
+  position: relative;
+}
+.password-wrapper .form-control {
+  padding-right: 42px;
+}
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition);
+  font-size: 0.9rem;
+}
+.toggle-password:hover { color: var(--text-secondary); }
+
+.auth-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(240,78,55,0.1);
+  border: 1px solid rgba(240,78,55,0.3);
+  border-radius: var(--radius-md);
+  color: #ff7a68;
+  font-size: 0.82rem;
+  display: none;
+}
+.auth-error.show { display: flex; }
+
+.auth-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 0.92rem;
+  letter-spacing: 0.3px;
+  position: relative;
+}
+.auth-btn .btn-loading {
+  display: none;
+}
+.auth-btn.loading .btn-text { display: none; }
+.auth-btn.loading .btn-loading { display: inline-flex; align-items: center; gap: 8px; }
+
+.auth-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.auth-footer a {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+/* Hint de demo */
+.auth-demo-hint {
+  margin-top: 18px;
+  padding: 12px 16px;
+  background: rgba(79,142,247,0.06);
+  border: 1px solid rgba(79,142,247,0.2);
+  border-radius: var(--radius-md);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.auth-demo-hint strong { color: var(--accent-primary-l); }
+.auth-demo-hint .demo-users {
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.auth-demo-user {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: background var(--transition);
+}
+.auth-demo-user:hover { background: rgba(79,142,247,0.1); color: var(--accent-primary-l); }
+
+/* ── Gestão de Usuários ─────────────────────────────────────── */
+.users-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.user-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: all var(--transition);
+}
+.user-card:hover { border-color: var(--border-light); background: var(--bg-hover); }
+.user-card.inactive { opacity: 0.55; }
+
+.user-card-info { flex: 1; min-width: 0; }
+.user-card-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+.user-card-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.user-card-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.status-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}
+.status-dot.ativo   { background: var(--accent-success); }
+.status-dot.inativo { background: var(--text-muted); }
+
+/* Formulário de novo usuário */
+.new-user-form {
+  display: grid;
+  gap: 14px;
+}
+
+/* ── Perfil do Usuário (dropdown) ───────────────────────────── */
+.profile-dropdown {
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.profile-dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.profile-dropdown-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.profile-dropdown-email {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* ── Último Acesso ──────────────────────────────────────────── */
+.last-access-text {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 16px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}

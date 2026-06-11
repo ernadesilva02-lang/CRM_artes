@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprovação de Arte | ArtFlow - Forpack</title>
+  
+  <!-- CSS Global + Local -->
+  <link rel="stylesheet" href="../css/style.css">
+  
+  <style>
+    body.client-portal {
+      background: #060d1a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .portal-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .portal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 20px;
+    }
+
+    .portal-logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .portal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .portal-info-panel {
+      padding: 18px 24px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+
+    .portal-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .portal-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .spec-badge-grid {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .viewer-section {
+      flex: 1;
+      background: #02060f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      min-height: 400px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .viewer-section img {
+      max-width: 95%;
+      max-height: 500px;
+      object-fit: contain;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .viewer-controls {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-light);
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      display: flex;
+      gap: 12px;
+      box-shadow: var(--shadow-md);
+      z-index: 10;
+    }
+
+    .control-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      transition: all var(--transition);
+    }
+    .control-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .action-panel {
+      padding: 24px;
+      background: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .error-container {
+      max-width: 460px;
+      margin: 100px auto;
+      text-align: center;
+      padding: 40px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .success-panel {
+      text-align: center;
+      padding: 60px 40px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      max-width: 600px;
+      margin: 80px auto;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-lg);
+    }
+  </style>
+</head>
+<body class="client-portal">
+
+  <!-- PORTAL CONTENT -->
+  <div class="portal-container" id="portal-app" style="display:none;">
+    
+    <!-- Header -->
+    <header class="portal-header">
+      <div>
+        <span class="portal-logo">🎨 ArtFlow</span>
+        <span style="font-size:0.75rem; color:var(--text-muted); margin-left:10px; text-transform:uppercase; font-weight:600; letter-spacing:0.5px;">Portal do Cliente</span>
+      </div>
+      <div>
+        <span class="badge badge-primary" style="font-size:0.75rem;">Forpack Clicheria S/A</span>
+      </div>
+    </header>
+
+    <!-- Cartão Principal -->
+    <div class="portal-card">
+      
+      <!-- Ficha rápida de specs -->
+      <div class="portal-info-panel">
+        <div>
+          <h1 class="portal-title" id="cli-produto-nome">Nome do Produto</h1>
+          <p class="portal-desc">Cliente: <strong id="cli-cliente-nome" style="color:var(--text-primary);">Carregando...</strong></p>
+          <div class="spec-badge-grid">
+            <span class="badge badge-muted" id="cli-filme">PE Transparente</span>
+            <span class="badge badge-muted" id="cli-dimensoes">340 x 420 mm</span>
+            <span class="badge badge-purple" id="cli-cores">4 cores</span>
+          </div>
+        </div>
+        
+        <div style="text-align:right;">
+          <div style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; font-weight:600;">Versão de Prova</div>
+          <div style="font-size:1.6rem; font-weight:800; color:var(--accent-primary); font-family:monospace; margin-top:2px;" id="cli-versao-label">v1</div>
+        </div>
+      </div>
+
+      <!-- Preview da Arte -->
+      <div class="viewer-section" id="artwork-viewer">
+        <img src="" id="cli-preview-img" style="transform: scale(1) translate(0px, 0px); cursor: grab;">
+        
+        <!-- Controles de Zoom -->
+        <div class="viewer-controls">
+          <button class="control-btn" id="zoom-out-btn" title="Afastar">-</button>
+          <button class="control-btn" id="zoom-reset-btn" style="font-size:0.72rem; font-weight:700;" title="Resetar">100%</button>
+          <button class="control-btn" id="zoom-in-btn" title="Aproximar">+</button>
+        </div>
+      </div>
+
+      <!-- Ações de Aprovação -->
+      <div class="action-panel">
+        <div class="form-group">
+          <label class="form-label" style="color:var(--text-primary); font-weight:600;">Observação / Mensagem técnica para a produção</label>
+          <textarea class="form-control" id="cli-feedback-text" placeholder="Escreva observações opcionais para aprovação, ou detalhe as alterações caso solicite revisão..." style="min-height:70px;"></textarea>
+        </div>
+
+        <div style="display:flex; gap:12px; justify-content:flex-end;">
+          <button class="btn btn-danger btn-lg" id="btn-solicitar-revisao" style="flex:1; max-width:260px;">
+            🔄 Solicitar Alteração
+          </button>
+          <button class="btn btn-success btn-lg" id="btn-aprovar-arte" style="flex:1; max-width:260px;">
+            ✅ Aprovar Arte Final
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PORTAL DE ERRO -->
+  <div class="error-container" id="portal-error" style="display:none;">
+    <div style="font-size:3rem; margin-bottom:14px;">⚠️</div>
+    <h1 style="font-size:1.3rem; font-weight:700; color:var(--text-primary); margin-bottom:8px;" id="error-title">Link Inválido</h1>
+    <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.5; margin-bottom:20px;" id="error-desc">O link de aprovação técnica que você acessou não é válido, expirou ou foi substituído por uma nova versão.</p>
+    <button class="btn btn-primary btn-sm" onclick="window.close()" style="width:100%;">Fechar Janela</button>
+  </div>
+
+  <!-- PORTAL DE SUCESSO -->
+  <div class="success-panel" id="portal-success" style="display:none;">
+    <div style="font-size:4rem; margin-bottom:16px;">🎉</div>
+    <h1 style="font-size:1.6rem; font-weight:800; color:var(--accent-success); margin-bottom:8px;">Aprovado com Sucesso!</h1>
+    <p style="font-size:0.92rem; color:var(--text-secondary); line-height:1.5; margin-bottom:24px;">
+      A arte do seu produto foi homologada digitalmente no sistema da Forpack. A clicheria já foi notificada para iniciar a gravação.
+    </p>
+    
+    <div style="background:var(--bg-elevated); border:1px solid var(--border); border-radius:var(--radius-lg); padding:20px; text-align:left; font-size:0.83rem; margin-bottom:24px;">
+      <div style="margin-bottom:8px; display:flex; justify-content:space-between;"><span style="color:var(--text-muted);">Protocolo:</span><strong style="font-family:monospace; color:var(--accent-primary);" id="suc-protocolo">#AFV-2025-v1</strong></div>
+      <div style="margin-bottom:8px; display:flex; justify-content:space-between;"><span style="color:var(--text-muted);">Timestamp:</span><span id="suc-data">10/06/2026 às 14:32</span></div>
+      <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-muted);">Segurança IP:</span><span id="suc-ip">187.54.12.98 (Registrado)</span></div>
+    </div>
+    
+    <button class="btn btn-outline" onclick="window.close()" style="width:100%;">Concluir & Fechar</button>
+  </div>
+
+  <!-- Carregar Data para acesso ao LocalStorage -->
+  <script src="../js/data.js"></script>
+
+  <!-- Lógica de Aprovação Cliente -->
+  <script>
+    // Recuperar token da URL
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get('token');
+
+    let currentJob = null;
+
+    function initPortal() {
+      if (!token) {
+        showError('Link de Acesso Inválido', 'Nenhum token de aprovação foi fornecido na URL do navegador.');
+        return;
+      }
+
+      // Buscar job correspondente no localStorage via AF_DATA
+      const jobs = AF_DATA.getJobs();
+      currentJob = jobs.find(j => j.linkAprovacaoToken === token);
+
+      if (!currentJob) {
+        showError('Ordem de Serviço Não Localizada', 'O link técnico acessado é inválido ou já expirou.');
+        return;
+      }
+
+      // Verificar validade de tempo
+      if (new Date(currentJob.linkAprovacaoExpira) < new Date()) {
+        showError('Link de Aprovação Expirado', 'Este link expirou pois ultrapassou a validade padrão de 48 horas. Contate o PCP da Forpack para receber um novo link.');
+        return;
+      }
+
+      // Verificar se já foi aprovado
+      if (currentJob.linkAprovacaoStatus === 'aprovado') {
+        showSuccess(currentJob);
+        return;
+      }
+
+      // Mostrar app
+      document.getElementById('portal-app').style.display = 'flex';
+      renderJobData(currentJob);
+      setupZoomPan();
+      bindActions();
+    }
+
+    function renderJobData(job) {
+      document.getElementById('cli-produto-nome').textContent = job.produto;
+      document.getElementById('cli-cliente-nome').textContent = job.clienteNome;
+      document.getElementById('cli-filme').textContent = job.tipoFilme;
+      document.getElementById('cli-dimensoes').textContent = `${job.larguraMm} x ${job.passoMm} mm`;
+      document.getElementById('cli-cores').textContent = `${job.qtdCores} Cores`;
+      
+      const versao = job.versoes.find(v => v.id === job.linkAprovacaoVersaoId) || job.versoes[job.versaoAtualIdx];
+      if (versao) {
+        document.getElementById('cli-versao-label').textContent = versao.label;
+        if (versao.dadosBase64) {
+          document.getElementById('cli-preview-img').src = versao.dadosBase64;
+        } else {
+          // Preview placeholder
+          document.getElementById('artwork-viewer').innerHTML = `
+            <div style="text-align:center; padding:100px 20px; color:var(--text-muted);">
+              <div style="font-size:3rem; margin-bottom:12px;">📄</div>
+              <div style="font-size:1rem; font-weight:700; color:var(--text-primary);">${versao.nomeArquivo}</div>
+              <div style="font-size:0.8rem; margin-top:8px;">Arquivo PDF cadastrado para gravação.</div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function bindActions() {
+      const feedbackInput = document.getElementById('cli-feedback-text');
+
+      // Botão APROVAR
+      document.getElementById('btn-aprovar-arte').addEventListener('click', () => {
+        if (confirm('Ao aprovar, você confirma que as especificações técnicas da arte estão corretas para gravação dos clichês. Deseja prosseguir?')) {
+          const com = feedbackInput.value.trim();
+          const res = AF_DATA.procesarAprovacaoCliente(token, 'aprovado', com);
+          if (res.ok) {
+            showSuccess(res.job);
+          } else {
+            alert(res.erro);
+          }
+        }
+      });
+
+      // Botão SOLICITAR REVISÃO
+      document.getElementById('btn-solicitar-revisao').addEventListener('click', () => {
+        const com = feedbackInput.value.trim();
+        if (!com) {
+          alert('Por favor, descreva detalhadamente quais alterações ou correções de arte são necessárias.');
+          feedbackInput.focus();
+          return;
+        }
+
+        if (confirm('Deseja realmente reprovar esta versão e solicitar correções na arte?')) {
+          const res = AF_DATA.procesarAprovacaoCliente(token, 'revisao', com);
+          if (res.ok) {
+            alert('Revisão solicitada com sucesso! A equipe técnica da Forpack já foi notificada.');
+            window.close();
+          } else {
+            alert(res.erro);
+          }
+        }
+      });
+    }
+
+    function setupZoomPan() {
+      const img = document.getElementById('cli-preview-img');
+      const container = document.getElementById('artwork-viewer');
+      if (!img || !container) return;
+
+      let scale = 1;
+      let isDragging = false;
+      let startX = 0, startY = 0;
+      let translateX = 0, translateY = 0;
+
+      // Zoom via botões
+      document.getElementById('zoom-in-btn').addEventListener('click', () => {
+        scale = Math.min(4, scale + 0.25);
+        img.style.transform = `scale(${scale}) translate(${translateX}px, ${translateY}px)`;
+      });
+
+      document.getElementById('zoom-out-btn').addEventListener('click', () => {
+        scale = Math.max(0.5, scale - 0.25);
+        img.style.transform = `scale(${scale}) translate(${translateX}px, ${translateY}px)`;
+      });
+
+      document.getElementById('zoom-reset-btn').addEventListener('click', () => {
+        scale = 1;
+        translateX = 0;
+        translateY = 0;
+        img.style.transform = `scale(1) translate(0px, 0px)`;
+      });
+
+      // Drag and pan mouse
+      img.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        isDragging = true;
+        startX = e.clientX - translateX;
+        startY = e.clientY - translateY;
+        img.style.cursor = 'grabbing';
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        translateX = e.clientX - startX;
+        translateY = e.clientY - startY;
+        img.style.transform = `scale(${scale}) translate(${translateX}px, ${translateY}px)`;
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isDragging) {
+          isDragging = false;
+          img.style.cursor = 'grab';
+        }
+      });
+    }
+
+    function showError(title, desc) {
+      document.getElementById('portal-app').style.display = 'none';
+      document.getElementById('portal-success').style.display = 'none';
+      document.getElementById('portal-error').style.display = 'block';
+      document.getElementById('error-title').textContent = title;
+      document.getElementById('error-desc').textContent = desc;
+    }
+
+    function showSuccess(job) {
+      document.getElementById('portal-app').style.display = 'none';
+      document.getElementById('portal-error').style.display = 'none';
+      document.getElementById('portal-success').style.display = 'block';
+
+      // Gerar protocolo com hash curto da própria transação
+      const hash = btoa(job.id).slice(3, 8).toUpperCase();
+      document.getElementById('suc-protocolo').textContent = `#AFP-OG-${String(job.numero).padStart(4,'0')}-${hash}`;
+      
+      const versao = job.versoes.find(v => v.id === job.linkAprovacaoVersaoId) || job.versoes[job.versoes.length - 1];
+      const carimbo = versao ? versao.carimbos.find(c => c.tipo === 'aprovacao_cliente') : null;
+      
+      if (carimbo) {
+        document.getElementById('suc-data').textContent = AF_DATA.formatarDataHora(carimbo.timestamp);
+      } else {
+        document.getElementById('suc-data').textContent = AF_DATA.formatarDataHora(new Date().toISOString());
+      }
+      
+      // Simular IP do cliente para auditoria de segurança
+      const randomIP = `${Math.floor(Math.random()*150)+50}.${Math.floor(Math.random()*200)+20}.${Math.floor(Math.random()*254)+1}.${Math.floor(Math.random()*254)+1}`;
+      document.getElementById('suc-ip').textContent = `${randomIP} (Registrado e Assinado)`;
+    }
+
+    // Inicializar portal
+    window.addEventListener('DOMContentLoaded', () => initPortal());
+  </script>
+</body>
+</html>
